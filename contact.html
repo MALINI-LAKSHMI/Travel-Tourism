@@ -1,0 +1,191 @@
+<!--
+  TravelVista - Contact
+  - Contact form (frontend-only demo)
+  - Dummy address, phone, email
+  - Embedded Google Maps iframe placeholder
+-->
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="Contact TravelVista - get in touch for travel assistance (frontend-only)." />
+    <title>Contact — TravelVista</title>
+    <link rel="stylesheet" href="style.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+      referrerpolicy="no-referrer"
+    />
+    <!-- EmailJS browser SDK (frontend-only, no backend) -->
+    <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="site-header" id="top">
+      <nav class="nav" aria-label="Primary">
+        <a class="brand" href="index.html" aria-label="TravelVista Home">
+          <span class="brand__mark" aria-hidden="true"><i class="fa-solid fa-compass"></i></span>
+          <span class="brand__text">TravelVista</span>
+        </a>
+        <button class="nav__toggle" type="button" aria-label="Open menu" aria-expanded="false" data-nav-toggle>
+          <i class="fa-solid fa-bars" aria-hidden="true"></i>
+        </button>
+        <div class="nav__links" data-nav-links>
+          <a class="nav__link" href="index.html">Home</a>
+          <a class="nav__link" href="about.html">About</a>
+          <a class="nav__link" href="destinations.html">Destinations</a>
+          <a class="nav__link" href="packages.html">Packages</a>
+          <a class="nav__link nav__link--cta" href="booking.html">Book Now</a>
+          <a class="nav__link" href="contact.html">Contact</a>
+        </div>
+      </nav>
+    </header>
+
+    <main id="main">
+      <section class="page-hero">
+        <div class="container">
+          <h1 class="page-hero__title reveal">Contact Us</h1>
+          <p class="page-hero__subtitle reveal">
+            Reach out for travel queries, custom plans, or feedback. This form is demo-only (no backend).
+          </p>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="container">
+          <div class="split">
+            <div class="reveal">
+              <h2 class="section__title">Get in Touch</h2>
+              <p class="section__subtitle">We respond within 24 hours (dummy statement for demo).</p>
+
+              <div class="grid grid--features" style="margin-top: 14px;">
+                <article class="feature">
+                  <div class="feature__icon" aria-hidden="true"><i class="fa-solid fa-location-dot"></i></div>
+                  <h3 class="feature__title">Address</h3>
+                  <p class="feature__text">,Kallakurichi,Tamil Nadu </p>
+                </article>
+                <article class="feature">
+                  <div class="feature__icon" aria-hidden="true"><i class="fa-solid fa-phone"></i></div>
+                  <h3 class="feature__title">Phone</h3>
+                  <p class="feature__text">+91 7904474821</p>
+                </article>
+                <article class="feature">
+                  <div class="feature__icon" aria-hidden="true"><i class="fa-solid fa-envelope"></i></div>
+                  <h3 class="feature__title">Email</h3>
+                  <p class="feature__text">malinilakshmi02@gmail.com</p>
+                </article>
+              </div>
+
+              <div class="note" style="margin-top: 14px;">
+                <b style="color: rgba(255,255,255,0.92)">Social:</b>
+                Follow us for updates (icons are placeholders).
+                <div class="social" aria-label="Social links" style="margin-top: 10px;">
+                  <a class="social__link" href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+                  <a class="social__link" href="#" aria-label="Facebook"><i class="fa-brands fa-facebook"></i></a>
+                  <a class="social__link" href="#" aria-label="X"><i class="fa-brands fa-x-twitter"></i></a>
+                  <a class="social__link" href="#" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
+                </div>
+              </div>
+
+              <div class="map reveal" style="margin-top: 14px;">
+                <!-- Optional Google Maps embed (placeholder location) -->
+                <iframe
+                  title="Google Maps location placeholder"
+                  loading="lazy"
+                  referrerpolicy="no-referrer-when-downgrade"
+                  src="<iframe 
+                  src="https://www.google.com/maps?q=Coimbatore+Tamil+Nadu+India&output=embed">
+                </iframe>
+                
+                ></iframe>
+              </div>
+            </div>
+
+            <div class="reveal">
+              <h2 class="section__title">Contact Form</h2>
+              <p class="section__subtitle">
+                Frontend-only contact form powered by EmailJS. Submissions are sent directly to your email (no backend).
+              </p>
+
+              <form class="form" data-contact-form novalidate>
+                <div class="form__grid">
+                  <div class="field span-2">
+                    <label for="cname">Name</label>
+                    <input id="cname" name="name" type="text" placeholder="Your name" required />
+                    <div class="error">Error</div>
+                  </div>
+
+                  <div class="field span-2">
+                    <label for="cemail">Email</label>
+                    <input id="cemail" name="email" type="email" placeholder="name@example.com" required />
+                    <div class="error">Error</div>
+                  </div>
+
+                  <div class="field span-2">
+                    <label for="csubject">Subject</label>
+                    <input id="csubject" name="subject" type="text" placeholder="Trip enquiry / Feedback / Other" required />
+                    <div class="error">Error</div>
+                  </div>
+
+                  <div class="field span-2">
+                    <label for="cmessage">Message</label>
+                    <textarea id="cmessage" name="message" placeholder="Tell us what you need…" required></textarea>
+                    <div class="help">Minimum 10 characters.</div>
+                    <div class="error">Error</div>
+                  </div>
+                </div>
+
+                <div class="form__actions">
+                  <p class="muted" style="margin: 0;">
+                    <i class="fa-solid fa-circle-info" aria-hidden="true"></i>
+                    This form uses EmailJS (no custom backend).
+                  </p>
+                  <button class="btn btn--primary" type="submit">
+                    <i class="fa-solid fa-paper-plane" aria-hidden="true"></i>
+                    Send Message
+                  </button>
+                </div>
+                <!-- Status message updated from script.js (success / error) -->
+                <div class="note" data-contact-status style="display: none; margin-top: 10px;"></div>
+              </form>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="container footer__grid">
+        <div class="footer__brand">
+          <a class="brand brand--footer" href="index.html">
+            <span class="brand__mark" aria-hidden="true"><i class="fa-solid fa-compass"></i></span>
+            <span class="brand__text">TravelVista</span>
+          </a>
+          <p class="muted">Contact page for project submission.</p>
+        </div>
+        <div class="footer__col">
+          <h3 class="footer__title">Quick Links</h3>
+          <a class="footer__link" href="about.html">About Us</a>
+          <a class="footer__link" href="destinations.html">Destinations</a>
+          <a class="footer__link" href="packages.html">Packages</a>
+          <a class="footer__link" href="booking.html">Booking</a>
+          <a class="footer__link" href="contact.html">Contact</a>
+        </div>
+        <div class="footer__col">
+          <h3 class="footer__title">Contact</h3>
+          <p class="footer__meta"><i class="fa-solid fa-location-dot" aria-hidden="true"></i> 15,Selva Nagar,Thiyagadurgam,Tamil Nadu</p>
+          <p class="footer__meta"><i class="fa-solid fa-phone" aria-hidden="true"></i> +91 7904474821</p>
+          <p class="footer__meta"><i class="fa-solid fa-envelope" aria-hidden="true"></i> malinilakshmi02@gmail.com</p>
+        </div>
+      </div>
+      <div class="container footer__bottom">
+        <p class="muted">© <span data-year></span> TravelVista. All rights reserved.</p>
+        <a class="to-top" href="#top">Back to top <i class="fa-solid fa-arrow-up" aria-hidden="true"></i></a>
+      </div>
+    </footer>
+
+    <script src="script.js" defer></script>
+  </body>
+</html>

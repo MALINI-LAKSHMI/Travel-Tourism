@@ -1,0 +1,132 @@
+<!--
+  TravelVista - Packages
+  - Package cards rendered from script.js
+-->
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="Explore travel packages with duration, price, and included services." />
+    <title>Packages — TravelVista</title>
+    <link rel="stylesheet" href="style.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+      referrerpolicy="no-referrer"
+    />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="site-header" id="top">
+      <nav class="nav" aria-label="Primary">
+        <a class="brand" href="index.html" aria-label="TravelVista Home">
+          <span class="brand__mark" aria-hidden="true"><i class="fa-solid fa-compass"></i></span>
+          <span class="brand__text">TravelVista</span>
+        </a>
+        <button class="nav__toggle" type="button" aria-label="Open menu" aria-expanded="false" data-nav-toggle>
+          <i class="fa-solid fa-bars" aria-hidden="true"></i>
+        </button>
+        <div class="nav__links" data-nav-links>
+          <a class="nav__link" href="index.html">Home</a>
+          <a class="nav__link" href="about.html">About</a>
+          <a class="nav__link" href="destinations.html">Destinations</a>
+          <a class="nav__link" href="packages.html">Packages</a>
+          <a class="nav__link nav__link--cta" href="booking.html">Book Now</a>
+          <a class="nav__link" href="contact.html">Contact</a>
+        </div>
+      </nav>
+    </header>
+
+    <main id="main">
+      <section class="page-hero">
+        <div class="container">
+          <h1 class="page-hero__title reveal">Tour Packages</h1>
+          <p class="page-hero__subtitle reveal">
+            Choose a package that matches your comfort level and budget. This is demo content (no real payment).
+          </p>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="container">
+          <div class="section__head reveal">
+            <div>
+              <h2 class="section__title">Popular Packages</h2>
+              <p class="section__subtitle">Transparent inclusions and a simple booking experience.</p>
+            </div>
+            <a class="link" href="booking.html">
+              Book a package <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+            </a>
+          </div>
+
+          <div class="grid grid--cards" data-packages-grid></div>
+        </div>
+      </section>
+
+      <section class="section section--muted">
+        <div class="container">
+          <div class="section__head reveal">
+            <div>
+              <h2 class="section__title">What’s Included?</h2>
+              <p class="section__subtitle">Common services found in real-world packages (dummy).</p>
+            </div>
+          </div>
+          <div class="grid grid--features">
+            <article class="feature reveal">
+              <div class="feature__icon" aria-hidden="true"><i class="fa-solid fa-hotel"></i></div>
+              <h3 class="feature__title">Stay</h3>
+              <p class="feature__text">Hotel/resort options depending on package level.</p>
+            </article>
+            <article class="feature reveal">
+              <div class="feature__icon" aria-hidden="true"><i class="fa-solid fa-utensils"></i></div>
+              <h3 class="feature__title">Meals</h3>
+              <p class="feature__text">Breakfast and/or dinner as specified in the package.</p>
+            </article>
+            <article class="feature reveal">
+              <div class="feature__icon" aria-hidden="true"><i class="fa-solid fa-car-side"></i></div>
+              <h3 class="feature__title">Transport</h3>
+              <p class="feature__text">Local transfers with shared or private vehicles.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="container footer__grid">
+        <div class="footer__brand">
+          <a class="brand brand--footer" href="index.html">
+            <span class="brand__mark" aria-hidden="true"><i class="fa-solid fa-compass"></i></span>
+            <span class="brand__text">TravelVista</span>
+          </a>
+          <p class="muted">Compare packages and book dummy trips for your UI demo.</p>
+        </div>
+        <div class="footer__col">
+          <h3 class="footer__title">Quick Links</h3>
+          <a class="footer__link" href="about.html">About Us</a>
+          <a class="footer__link" href="destinations.html">Destinations</a>
+          <a class="footer__link" href="packages.html">Packages</a>
+          <a class="footer__link" href="booking.html">Booking</a>
+          <a class="footer__link" href="contact.html">Contact</a>
+        </div>
+        <div class="footer__col">
+          <h3 class="footer__title">Social</h3>
+          <div class="social" aria-label="Social links">
+            <a class="social__link" href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+            <a class="social__link" href="#" aria-label="Facebook"><i class="fa-brands fa-facebook"></i></a>
+            <a class="social__link" href="#" aria-label="X"><i class="fa-brands fa-x-twitter"></i></a>
+            <a class="social__link" href="#" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
+          </div>
+        </div>
+      </div>
+      <div class="container footer__bottom">
+        <p class="muted">© <span data-year></span> TravelVista. All rights reserved.</p>
+        <a class="to-top" href="#top">Back to top <i class="fa-solid fa-arrow-up" aria-hidden="true"></i></a>
+      </div>
+    </footer>
+
+    <script src="script.js" defer></script>
+  </body>
+</html>

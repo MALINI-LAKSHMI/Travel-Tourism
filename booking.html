@@ -1,0 +1,205 @@
+<!--
+  TravelVista - Booking
+  - Booking form with JS validation
+  - Confirmation modal popup (dummy booking)
+-->
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="Make a dummy booking for your travel destination or package." />
+    <title>Booking — TravelVista</title>
+    <link rel="stylesheet" href="style.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+      referrerpolicy="no-referrer"
+    />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="site-header" id="top">
+      <nav class="nav" aria-label="Primary">
+        <a class="brand" href="index.html" aria-label="TravelVista Home">
+          <span class="brand__mark" aria-hidden="true"><i class="fa-solid fa-compass"></i></span>
+          <span class="brand__text">TravelVista</span>
+        </a>
+        <button class="nav__toggle" type="button" aria-label="Open menu" aria-expanded="false" data-nav-toggle>
+          <i class="fa-solid fa-bars" aria-hidden="true"></i>
+        </button>
+        <div class="nav__links" data-nav-links>
+          <a class="nav__link" href="index.html">Home</a>
+          <a class="nav__link" href="about.html">About</a>
+          <a class="nav__link" href="destinations.html">Destinations</a>
+          <a class="nav__link" href="packages.html">Packages</a>
+          <a class="nav__link nav__link--cta" href="booking.html">Book Now</a>
+          <a class="nav__link" href="contact.html">Contact</a>
+        </div>
+      </nav>
+    </header>
+
+    <main id="main">
+      <section class="page-hero">
+        <div class="container">
+          <h1 class="page-hero__title reveal">Booking</h1>
+          <p class="page-hero__subtitle reveal">
+            Fill the form to create a dummy booking confirmation. No payments and no backend are used.
+          </p>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="container">
+          <div class="split">
+            <div class="reveal">
+              <h2 class="section__title">Booking Form</h2>
+              <p class="section__subtitle">
+                Validation runs in JavaScript. You can prefill from other pages using query params like
+                <span class="badge">?destination=Goa</span> or <span class="badge">?package=Student%20Saver</span>.
+              </p>
+
+              <form class="form" data-booking-form novalidate>
+                <div class="form__grid">
+                  <div class="field">
+                    <label for="name">Full Name</label>
+                    <input id="name" name="name" type="text" placeholder="Your name" required />
+                    <div class="error">Error</div>
+                  </div>
+
+                  <div class="field">
+                    <label for="email">Email</label>
+                    <input id="email" name="email" type="email" placeholder="name@example.com" required />
+                    <div class="error">Error</div>
+                  </div>
+
+                  <div class="field">
+                    <label for="phone">Phone</label>
+                    <input id="phone" name="phone" type="tel" placeholder="10-digit mobile number" required />
+                    <div class="help">Example: 7904474821</div>
+                    <div class="error">Error</div>
+                  </div>
+
+                  <div class="field">
+                    <label for="destination">Destination</label>
+                    <select id="destination" name="destination" required>
+                      <option value="">Select destination</option>
+                      <!-- Populated by JS -->
+                    </select>
+                    <div class="error">Error</div>
+                  </div>
+
+                  <div class="field">
+                    <label for="package">Package (optional)</label>
+                    <select id="package" name="package">
+                      <option value="">No package selected</option>
+                      <!-- Populated by JS -->
+                    </select>
+                    <div class="help">Choose a package if you want a preset service bundle.</div>
+                    <div class="error">Error</div>
+                  </div>
+
+                  <div class="field">
+                    <label for="date">Travel Date</label>
+                    <input id="date" name="date" type="date" required />
+                    <div class="error">Error</div>
+                  </div>
+
+                  <div class="field span-2">
+                    <label for="travelers">Number of Travelers</label>
+                    <input id="travelers" name="travelers" type="number" min="1" max="20" value="2" required />
+                    <div class="help">Allowed range: 1–20</div>
+                    <div class="error">Error</div>
+                  </div>
+                </div>
+
+                <div class="form__actions">
+                  <p class="muted" style="margin: 0;">
+                    <i class="fa-solid fa-circle-info" aria-hidden="true"></i>
+                    Dummy booking only — for demo/college submission.
+                  </p>
+                  <button class="btn btn--primary" type="submit">
+                    <i class="fa-solid fa-paper-plane" aria-hidden="true"></i>
+                    Submit Booking
+                  </button>
+                </div>
+              </form>
+            </div>
+
+            <div class="reveal">
+              <h2 class="section__title">Recent Bookings</h2>
+              <p class="section__subtitle">Stored locally in your browser (latest 5). Optional feature.</p>
+              <div data-recent-bookings></div>
+
+              <div class="note" style="margin-top: 14px;">
+                <b style="color: rgba(255,255,255,0.92)">Dummy Payment:</b>
+                There is no real payment gateway integration in this project.
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Booking Confirmation Modal -->
+    <div class="modal" data-booking-modal aria-hidden="true">
+      <div class="modal__backdrop" data-booking-backdrop></div>
+      <div class="modal__panel" role="dialog" aria-modal="true" aria-labelledby="bookingTitle">
+        <div class="modal__head">
+          <div>
+            <h2 class="modal__title" id="bookingTitle">Booking Confirmed</h2>
+            <p class="muted" style="margin: 6px 0 0;">This is a demo confirmation (frontend-only).</p>
+          </div>
+          <button class="icon-btn" type="button" aria-label="Close modal" data-booking-close>
+            <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+          </button>
+        </div>
+        <div class="modal__body" data-booking-summary>
+          <!-- Filled by JS -->
+        </div>
+        <div class="modal__actions">
+          <button class="btn btn--ghost" type="button" data-booking-close>Close</button>
+          <button class="btn btn--primary" type="button" data-booking-ok>Done</button>
+        </div>
+      </div>
+    </div>
+
+    <footer class="footer">
+      <div class="container footer__grid">
+        <div class="footer__brand">
+          <a class="brand brand--footer" href="index.html">
+            <span class="brand__mark" aria-hidden="true"><i class="fa-solid fa-compass"></i></span>
+            <span class="brand__text">TravelVista</span>
+          </a>
+          <p class="muted">Create dummy bookings to demonstrate a realistic flow.</p>
+        </div>
+        <div class="footer__col">
+          <h3 class="footer__title">Quick Links</h3>
+          <a class="footer__link" href="about.html">About Us</a>
+          <a class="footer__link" href="destinations.html">Destinations</a>
+          <a class="footer__link" href="packages.html">Packages</a>
+          <a class="footer__link" href="booking.html">Booking</a>
+          <a class="footer__link" href="contact.html">Contact</a>
+        </div>
+        <div class="footer__col">
+          <h3 class="footer__title">Support</h3>
+          <p class="footer__meta"><i class="fa-solid fa-phone" aria-hidden="true"></i> +91 98765 43210</p>
+          <p class="footer__meta"><i class="fa-solid fa-envelope" aria-hidden="true"></i> support@travelvista.demo</p>
+          <div class="social" aria-label="Social links">
+            <a class="social__link" href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+            <a class="social__link" href="#" aria-label="Facebook"><i class="fa-brands fa-facebook"></i></a>
+            <a class="social__link" href="#" aria-label="X"><i class="fa-brands fa-x-twitter"></i></a>
+            <a class="social__link" href="#" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
+          </div>
+        </div>
+      </div>
+      <div class="container footer__bottom">
+        <p class="muted">© <span data-year></span> TravelVista. All rights reserved.</p>
+        <a class="to-top" href="#top">Back to top <i class="fa-solid fa-arrow-up" aria-hidden="true"></i></a>
+      </div>
+    </footer>
+
+    <script src="script.js" defer></script>
+  </body>
+</html>
