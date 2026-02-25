@@ -30,3 +30,11 @@ Then open `http://localhost:5500/`.
 - Images are **Unsplash placeholders**.
 - Bookings are **dummy** (no payment, no server). Recent bookings are optionally stored in `localStorage`.
 
+- <img width="1903" height="1152" alt="Screenshot 2026-02-26 010809" src="https://github.com/user-attachments/assets/70846333-bcda-4181-bdca-73370fee6dc1" />
+- <img width="1919" height="1199" alt="Screenshot 2026-02-26 010842" src="https://github.com/user-attachments/assets/b88dbf8e-410c-4a29-bdbb-a5e494bc7be2" />
+
+<img width="1910" height="1118" alt="Screenshot 2026-02-26 010939" src="https://github.com/user-attachments/assets/a697a048-8dc6-48ab-80fd-c56797c3d79e" />
+
+
+
+
